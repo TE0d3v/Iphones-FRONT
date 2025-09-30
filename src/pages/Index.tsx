@@ -14,6 +14,9 @@ import Navigation from "@/components/Navigation";
 import ProductCard from "@/components/ProductCard";
 import heroImage from "@/assets/hero-iphones.jpg";
 import api from '@/lib/api';
+import { io } from 'socket.io-client';
+
+const socket = io('http://localhost:3000');
 
 const Index = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -75,7 +78,10 @@ const Index = () => {
   }
 
   useEffect(() => {
-    getAllIphones();
+    // getAllIphones();
+    socket.on('connect', () => {
+      console.log('Conectado ao servidor WebSocket')
+    })
   }, []);
 
   const handleAddToCart = (productName: string) => {
