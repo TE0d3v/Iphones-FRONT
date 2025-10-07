@@ -81,7 +81,13 @@ const Index = () => {
     // getAllIphones();
     socket.on('connect', () => {
       console.log('Conectado ao servidor WebSocket')
+      socket.emit('get-all-iphones')
     })
+
+    socket.on('all-iphones', (data) => {
+      console.log('Recebido do servidor WebSocket: ', data);
+      setIphonesData(data);
+    }) 
   }, []);
 
   const handleAddToCart = (productName: string) => {

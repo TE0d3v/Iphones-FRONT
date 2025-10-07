@@ -31,6 +31,7 @@ import {
 } from '@mui/icons-material';
 import Navigation from "@/components/Navigation";
 import api from '@/lib/api';
+import { io } from 'socket.io-client';
 
 interface iPhone {
   id?: number;
@@ -41,6 +42,8 @@ interface iPhone {
   color: string;
   image: string;
 }
+
+const socket = io('http://localhost:3000/')
 
 const Admin = () => {
   const [iphones, setIphones] = useState<iPhone[]>([]);
@@ -70,8 +73,7 @@ const Admin = () => {
   // Criar novo iPhone
   const createIphone = async (iphone: iPhone) => {
     try {
-      await api.post('/iphones', iphone);
-      fetchIphones();
+      socket.emit('create-iphones', iphone)
       showSnackbar('iPhone criado com sucesso!', 'success');
       handleCloseDialog();
     } catch (error) {
